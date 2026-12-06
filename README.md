@@ -21,7 +21,7 @@ self-reported (Q 0.339, success rate 0.154, counting the 147 instances not run a
 ## Contents
 
 * [Release](#release) · [Requirements](#requirements) · [Quick start](#quick-start) · [What we did](#what-we-did)
-* [Repository layout](#repository-layout) · [Using our trained model](#using-our-trained-model) · [FAQ](#faq)
+* [Exact versions](#exact-versions) · [Repository layout](#repository-layout) · [Using our trained model](#using-our-trained-model) · [FAQ](#faq)
 * [License](#license) · [Acknowledgements](#acknowledgements) · [Citation](#citation)
 * Full guide: **[docs/TRAINING_GUIDE.md](docs/TRAINING_GUIDE.md)** — every step, timings, sizing for your GPUs,
   multi-machine training, what mattered, troubleshooting.
@@ -94,6 +94,23 @@ For 2 GPUs, set in `configs/train.env`: `BATCH_SIZE=64`, `FSDP_DEVICES=2`, `PEAK
 * **Scale:** global batch 832 on 8× H100 for 135,200 steps (112.5 M samples ≈ 0.53 epochs, ~2,400 H100-hours).
 * **Inference** (in the Docker image): replanning every 20 steps from a compressed 26-step action chunk, and a
   per-task gripper re-open rule derived from the demonstrations.
+
+## Exact versions
+
+Everything the result depends on, pinned:
+
+| component | version |
+|---|---|
+| openpi (BEHAVIOR fork `wensi-ai/openpi`, branch `behavior`) | commit `0cc8e355f7bac0976db1cc3139b1ff0379feea60` ([openpi/BASE_COMMIT](openpi/BASE_COMMIT)) + [our overlay](openpi/CHANGES.md) |
+| dataset `behavior-1k/2026-challenge-demos` | revision `4f50b44796641a4d526a19d9aeadc8aa51e2f2c2` (pinned in `scripts/download_dataset.sh`) |
+| base weights | `gs://openpi-assets/checkpoints/pi05_base/params` (Physical Intelligence) |
+| trained model `VivekChandra/pi05-behavior-2026-dexterity` | revision `2b977b566a0da8febeb5629b8ea17ee7ea23eebd`, checkpoint step 135,199 |
+| policy server image | `ghcr.io/vivekchandra1324/b1k-pi05-policy:135199` = `sha256:8b1a29bbc7821a5e8536776e7532cb8a342c2473e5321c4dd0b4eec79d29260c` |
+| evaluator | BEHAVIOR-1K v3.9.3 (exact command in the [evaluation README](https://huggingface.co/datasets/VivekChandra/b1k2026-rollout-videos/blob/main/README.md)) |
+
+**Tests.** CI runs fast static checks (shell and Python syntax, JSON, citation metadata). The policy-wrapper unit tests
+(`openpi/overlay/src/openpi/shared/eval_b1k_wrapper_test.py`) need the full openpi environment (JAX, PyTorch) and are
+run after setup: `cd $WORK/openpi-b1k && uv run pytest src/openpi/shared/eval_b1k_wrapper_test.py`.
 
 ## Repository layout
 

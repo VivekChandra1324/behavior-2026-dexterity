@@ -105,6 +105,9 @@ def main() -> int:
     a = ap.parse_args()
 
     src, dst = Path(a.src), Path(a.dst)
+    s, d = src.resolve(), dst.resolve()
+    if s == d or s in d.parents or d in s.parents:     # build_root would rewrite the source's meta/info.json
+        ap.error("--dst must be a separate directory, neither the same as --src nor inside it (or containing it)")
     build_root(src, dst, a.size)
     streams = RGB_STREAMS if a.cameras == "all" else [s for s in RGB_STREAMS
                                                        if any(c in s for c in a.cameras.split(","))]
