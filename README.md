@@ -201,18 +201,3 @@ Built on [openpi](https://github.com/Physical-Intelligence/openpi) by Physical I
 and the 2026 BEHAVIOR Challenge dataset by the Stanford Vision and Learning Lab. Several recipe choices follow the
 published solutions of the 2025 BEHAVIOR Challenge.
 
-## Citation
-
-If you use this code or the model, please cite the technical report (GitHub's "Cite this repository" button
-reads [CITATION.cff](CITATION.cff)):
-
-```bibtex
-@techreport{chandra2026dexterity,
-  title       = {A Measured, Reproducible Recipe for Fine-Tuning $\pi_{0.5}$ on All 100 Tasks of the 2026 {BEHAVIOR} Challenge},
-  author      = {Vivek Chandra},
-  institution = {Team Dexterity, 2026 BEHAVIOR Challenge},
-  year        = {2026},
-  month       = nov,
-  url         = {https://github.com/VivekChandra1324/behavior-2026-dexterity/blob/main/report/report.pdf}
-}
-```
