@@ -18,6 +18,20 @@ clone on 2× H100.
 [official leaderboard](https://huggingface.co/spaces/behavior-1k/2026-challenge-leaderboard) the entry is listed as
 self-reported (Q 0.339, success rate 0.154, counting the 147 instances not run as failures).
 
+<p align="center">
+  <img src="docs/media/rollout-dishes.gif" width="448" alt="Simulated R1 Pro robot carrying dirty dishes to a kitchen sink: two wrist-camera views on the left, the head-camera view on the right">
+  <br>
+  <sub><b>Simulation, self-evaluation.</b> <code>putting_dirty_dishes_in_sink</code>, instance 305: full success in 251.5 s of
+  simulated time, shown at 24× speed. Left: wrist cameras; right: head camera.
+  <a href="https://huggingface.co/datasets/VivekChandra/b1k2026-rollout-videos/blob/main/videos/putting_dirty_dishes_in_sink_305_0.mp4">Full video</a> ·
+  <a href="https://huggingface.co/datasets/VivekChandra/b1k2026-rollout-videos/tree/main/videos">all 853 rollouts</a></sub>
+</p>
+
+<picture>
+  <source media="(prefers-color-scheme: dark)" srcset="docs/media/task-scores-dark.png">
+  <img src="docs/media/task-scores-light.png" alt="Bar chart of the 100 task scores sorted from 0.85 down to 0; 79 tasks score above 0; mean 0.339; short, medium and long tasks are spread throughout">
+</picture>
+
 ## Contents
 
 * [Release](#release) · [Requirements](#requirements) · [Quick start](#quick-start) · [What we did](#what-we-did)
@@ -33,7 +47,7 @@ self-reported (Q 0.339, success rate 0.154, counting the 147 instances not run a
 | Training **and serving** code + guide | this repository |
 | Technical report | [report/report.pdf](report/report.pdf) (LaTeX source: `report/report.tex`) |
 | Trained model, step 135,199 (12.4 GB, orbax) | 🤗 [VivekChandra/pi05-behavior-2026-dexterity](https://huggingface.co/VivekChandra/pi05-behavior-2026-dexterity) |
-| Ready-to-run policy server (all 100 tasks, one 24 GB GPU) | [`ghcr.io/vivekchandra1324/b1k-pi05-policy:135199`](https://github.com/users/VivekChandra1324/packages/container/package/b1k-pi05-policy) |
+| Ready-to-run policy server (all 100 tasks, one 24 GB GPU) | [`ghcr.io/vivekchandra1324/b1k-pi05-policy:135199`](https://github.com/users/VivekChandra1324/packages/container/package/b1k-pi05-policy) (as submitted) · `:135199-terms` (the same image plus the Gemma Terms of Use, NOTICE and licence under `/licenses/b1k-pi05-policy/`) |
 | Self-evaluation: 853 result JSONs + evaluation README | 🤗 [submission.zip](https://huggingface.co/datasets/VivekChandra/b1k2026-rollout-videos/resolve/main/submission.zip) · [README](https://huggingface.co/datasets/VivekChandra/b1k2026-rollout-videos/blob/main/README.md) |
 | All 853 rollout videos | 🤗 [VivekChandra/b1k2026-rollout-videos/videos](https://huggingface.co/datasets/VivekChandra/b1k2026-rollout-videos/tree/main/videos) |
 
@@ -126,10 +140,12 @@ scripts/compute_stage_table.py  (used by prepare_assets.sh) per-task stage count
 scripts/train.sh                train, or resume from the newest checkpoint
 scripts/serve.sh                serve a checkpoint to the evaluator with our inference settings (= the Docker image)
 scripts/derive_gripper_table.py rebuild serving/gripper_table.json from the demonstrations
+scripts/plot_task_scores.py     the per-task score chart above, from report/task_scores.csv
 serving/                        serve.env (model switches, as trained) + gripper_table.json (gripper re-open rule)
 report/                         technical report (PDF + LaTeX source)
 openpi/overlay/                 our modified openpi files    openpi/CHANGES.md   what changed and why
 docs/TRAINING_GUIDE.md          the step-by-step guide       docs/RESULTS.md     per-task results
+docs/media/                     README rollout GIF and score chart
 ```
 
 ## Using our trained model
