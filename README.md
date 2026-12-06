@@ -216,6 +216,3 @@ reads [CITATION.cff](CITATION.cff)):
   url         = {https://github.com/VivekChandra1324/behavior-2026-dexterity/blob/main/report/report.pdf}
 }
 ```
-
-Contact: chandravivek.1324@gmail.com, or open an
-[issue](https://github.com/VivekChandra1324/behavior-2026-dexterity/issues).
